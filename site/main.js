@@ -67,6 +67,49 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 }), { threshold: .1 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+// Grote teksten komen woord voor woord van onderen binnen; zonder JS of met minder beweging staan ze er gewoon
+const BIG_TEXT = '.ledge h1, .balance-statement, .close h2, .page-hero h1, .bio-intro, .intro, .linda-quote .quote p, .bio-end-lines';
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function splitWords(el) {
+  const sr = document.createElement('span');
+  sr.className = 'sr-only';
+  sr.textContent = el.textContent.replace(/\s+/g, ' ').trim();
+  const shown = document.createElement('span');
+  shown.setAttribute('aria-hidden', 'true');
+  const words = [];
+  [...el.childNodes].forEach(node => {
+    if (node.nodeType !== Node.TEXT_NODE) { shown.append(node); return; }
+    node.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { shown.append(' '); return; }
+      const w = document.createElement('span');
+      w.className = 'word';
+      w.textContent = part;
+      shown.append(w);
+      words.push(w);
+    });
+  });
+  el.replaceChildren(sr, shown);
+  el.classList.add('words-ready');
+  return words;
+}
+
+const wordIo = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  wordIo.unobserve(e.target);
+  e.target.querySelectorAll('.word').forEach((w, i) => {
+    w.animate(
+      [{ opacity: 0, transform: 'translateY(0.5em)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+      { duration: 700, delay: Math.min(i * 45, 900), easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+    );
+  });
+}), { threshold: .2 });
+
+if (!calm.matches && 'animate' in Element.prototype) {
+  document.querySelectorAll(BIG_TEXT).forEach(el => { splitWords(el); wordIo.observe(el); });
+}
+
 // Het contactformulier verstuurt via de Worker (worker/), met Turnstile tegen spam
 const MAIL_FALLBACK = 'Versturen lukt nu niet. Mail ons gerust op <a href="mailto:info@reconnectandbalance.com">info@reconnectandbalance.com</a>.';
 // Concept blijft bewaard in de browser van de bezoeker, zodat een refresh niets wist
@@ -85,7 +128,7 @@ function toonSucces(form, email) {
   kaart.innerHTML = `
     <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     <h2 class="contact-title" tabindex="-1">Bericht verstuurd</h2>
-    <p>Bedankt! Je bericht is goed aangekomen. Linda neemt zo snel mogelijk contact met je op via <strong class="success-mail"></strong>.</p>
+    <p>Bedankt, je bericht is goed aangekomen. Linda neemt zo snel mogelijk contact met je op via <strong class="success-mail"></strong>.</p>
     <div class="actions"><a href="index.html" class="btn btn-gold">Terug naar home</a></div>`;
   kaart.querySelector('.success-mail').textContent = email;
   kaart.querySelector('h2').focus();

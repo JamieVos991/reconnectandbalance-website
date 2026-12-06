@@ -16,9 +16,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="img/Logo.png">
-<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gambetta-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,7 +47,6 @@
 <main id="inhoud" tabindex="-1">
 <section class="page-hero glow">
   <div class="wrap">
-    <div class="eyebrow">Privacy</div>
     <h1>Privacyverklaring</h1>
     <p class="lead">Zorgvuldig omgaan met jouw gegevens</p>
   </div>
@@ -90,14 +90,15 @@
     <p>Wij verkopen je gegevens nooit en delen ze alleen met partijen die nodig zijn om de website en onze e-mail te laten werken:</p>
     <ul class="dots">
       <li><strong>GitHub Pages</strong> host deze website. Zoals bij elke website ziet de server technische gegevens zoals je IP-adres, om de site veilig en bereikbaar te houden.</li>
-      <li><strong>Cloudflare</strong> verwerkt het contactformulier en de spamcontrole (Turnstile).</li>
+      <li><strong>Cloudflare</strong> verwerkt het contactformulier, de spamcontrole (Turnstile) en de anonieme bezoekersstatistieken (Web Analytics).</li>
       <li><strong>Resend</strong> bezorgt de berichten uit het contactformulier als e-mail bij ons.</li>
       <li><strong>Fastmail</strong> verzorgt onze e-mail. E-mails die je ons stuurt, worden daar opgeslagen.</li>
     </ul>
     <p>Deze diensten kunnen gegevens buiten de Europese Unie verwerken. Zij zijn gebonden aan afspraken die je gegevens beschermen volgens de Europese privacyregels.</p>
 
     <h2>Cookies en statistieken</h2>
-    <p>Deze website gebruikt geen trackingcookies, geen bezoekersstatistieken en geen trackers. De lettertypes staan op onze eigen server, er worden dus ook geen gegevens naar bijvoorbeeld Google gestuurd. Alleen op de contactpagina laadt de spamcontrole van Cloudflare en bewaart je browser een concept van je bericht, zoals hierboven beschreven.</p>
+    <p>Deze website gebruikt geen cookies en geen trackers. Om te zien hoe de website gebruikt wordt, houden we anonieme bezoekersstatistieken bij met <strong>Cloudflare Web Analytics</strong>. Dat telt bijvoorbeeld welke pagina's bekeken worden en vanuit welk land, zonder cookies en zonder je te volgen over andere websites. We kunnen daarmee niet zien wie je bent.</p>
+    <p>De lettertypes staan op onze eigen server, er worden dus ook geen gegevens naar bijvoorbeeld Google gestuurd. Alleen op de contactpagina laadt de spamcontrole van Cloudflare en bewaart je browser een concept van je bericht, zoals hierboven beschreven.</p>
 
     <h2>Jouw rechten</h2>
     <p>Je mag ons altijd vragen welke gegevens we van je hebben. Je kunt ook vragen om je gegevens aan te passen, te verwijderen of over te dragen, en je kunt bezwaar maken tegen het gebruik ervan. Stuur hiervoor een e-mail naar <a href="mailto:info@reconnectandbalance.com">info@reconnectandbalance.com</a>. We reageren binnen een maand.</p>
@@ -161,5 +162,6 @@
 </footer>
 
 <script src="main.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "61dcaca60d5b4b5bba244aa4e8990734"}'></script>
 </body>
 </html>

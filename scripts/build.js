@@ -4,6 +4,11 @@
 const fs = require('fs');
 const path = require('path');
 
+// Cloudflare Web Analytics: plak hier het token uit het Cloudflare-dashboard (Web Analytics > site > JS snippet). Leeg = geen statistieken.
+const CF_ANALYTICS_TOKEN = '61dcaca60d5b4b5bba244aa4e8990734';
+
+// Extra stylesheet per pagina, naast style.css
+const PAGE_CSS = { 'index.html': 'home.css', 'tarieven.html': 'tarieven.css', 'linda-vos.html': 'linda.css', 'holistische-bodyscan.html': 'bodyscan.css' };
 const ROOT = path.join(__dirname, '..');
 const PAGES = path.join(ROOT, 'src', 'pages');
 const OUT = path.join(ROOT, 'site');
@@ -73,17 +78,19 @@ const template = (file, title, description, body) => `<!doctype html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">${file === 'index.html' ? `
 <script type="application/ld+json">${JSON.stringify(business)}</script>` : ''}
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="img/Logo.png">
-<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/gambetta-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">${PAGE_CSS[file] ? `
+<link rel="stylesheet" href="${PAGE_CSS[file]}">` : ''}
 </head>
 <body${file === 'index.html' ? ' class="home"' : ''}>
 <a href="#inhoud" class="skip">Naar de inhoud</a>
 
 <header class="site-header">
   <div class="wrap nav">
-    <a href="index.html" class="brand" aria-label="Reconnect &amp; Balance, naar de homepage"><img class="logo-light" src="img/Logo_RB_wit_1.avif" width="718" height="330" alt="">${file === 'index.html' ? '<img class="logo-dark" src="img/Logo.avif" width="718" height="330" alt="">' : ''}</a>
+    <a href="index.html" class="brand" aria-label="Reconnect &amp; Balance, naar de homepage"><img class="logo-light" src="img/Logo_RB_wit_1.avif" width="718" height="330" alt=""></a>
     <nav class="menu" id="menu" aria-label="Hoofdmenu">
       ${renderNav(file)}
     </nav>
@@ -144,7 +151,8 @@ ${body}
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js"></script>${CF_ANALYTICS_TOKEN ? `
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script>` : ''}
 </body>
 </html>
 `;
@@ -164,7 +172,7 @@ async function downloadImages(html) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  for (const asset of ['style.css', 'main.js']) fs.copyFileSync(path.join(ROOT, 'src', asset), path.join(OUT, asset));
+  for (const asset of ['style.css', ...Object.values(PAGE_CSS), 'tokens.css', 'base.css', 'main.js']) fs.copyFileSync(path.join(ROOT, 'src', asset), path.join(OUT, asset));
   fs.cpSync(path.join(ROOT, 'src', 'fonts'), path.join(OUT, 'fonts'), { recursive: true });
 
   const files = fs.readdirSync(PAGES).filter(f => f.endsWith('.html'));

@@ -1,0 +1,122 @@
+/* Hallmark · shape: Marquee Hero (swapped from Catalogue: three treatments, no inventory to index) · genre: editorial · theme: brand · redesign: full · draw: 2a1fbd
+ * paper: oklch(94.9% 0.016 79) · accent: oklch(48.5% 0.084 83) · display: Gambetta · body: Satoshi · hero: Split · nav: kept · footer: kept · signature: the light figure full-bleed, the headline resting at its base
+ * axes: light/roman-serif/warm · posture: Committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · hero recomposed by request: Ledge became a split, the headline on espresso and the light figure on the right half, so no text sits on the body */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, the treatment rows could sit on any practice page; kept them in Linda's own lines and gave the five aspects their own band instead of a dotted string */
+/* Hallmark · scope: homepage only, by request · header, footer and style.css are shared with eight other pages and stay as they are */
+/* Hallmark · dropped .reveal · the homepage stays still; main.js still reveals sections on the other pages */
+/* Hallmark · dismissed 42 · the four-column footer is shared with every page and kept by request */
+/* Hallmark · reworded "Fysiek · mentaal · emotioneel · spiritueel · energetisch" to a five-item list · 63 names the dotted string */
+
+/* ---------- Gedeeld op de homepage ---------- */
+.home main section { padding-block: var(--section-gap); }
+
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.act {
+  display: inline-flex; align-items: center; min-height: 48px; padding: var(--space-sm) var(--space-lg);
+  background: var(--color-accent-2); color: var(--color-ink); border-radius: var(--radius-card);
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: 700;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.act:hover { background: var(--color-paper-3); }
+.act:active { transform: translateY(1px); }
+.act-quiet {
+  display: inline-flex; align-items: center; min-height: 48px;
+  color: var(--color-paper-3); font-size: var(--text-md);
+  text-decoration: underline; text-decoration-color: var(--color-accent-2); text-underline-offset: 0.3em;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.act-quiet:hover { color: var(--color-accent-2); }
+.act-quiet:active { transform: translateY(1px); }
+.act-quiet-dark { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.act-quiet-dark:hover { color: var(--color-accent); }
+
+.text-link {
+  display: inline-block; margin-top: var(--space-lg); font-size: var(--text-md); font-weight: 700;
+  color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.3em;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.text-link:hover { color: var(--color-accent); }
+.text-link:active { transform: translateY(1px); }
+
+/* ---------- Hero: tekst op espresso links, de lichtfiguur rechts tot de rand ---------- */
+.home main .ledge { position: relative; min-height: 100svh; padding-block: 0; display: grid; align-items: center; background: var(--color-ink); color: var(--color-paper-3); isolation: isolate; }
+.ledge-media { position: absolute; inset: 0 0 0 50%; z-index: var(--z-base); }
+.ledge-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.ledge-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--color-ink), transparent 28%), linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 70%, transparent), transparent 18%), linear-gradient(to top, color-mix(in oklab, var(--color-ink) 60%, transparent), transparent 20%); }
+.ledge-inner { position: relative; z-index: var(--z-raised); width: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); padding-block: calc(var(--header) + var(--space-2xl)) var(--space-2xl); }
+.ledge h1 { grid-column: 1 / 7; max-width: 12ch; color: var(--color-paper-3); }
+.ledge h1 br { display: none; }
+.ledge-side { grid-column: 1 / 6; display: grid; justify-items: start; gap: var(--space-lg); }
+.ledge-side .lead { color: var(--color-paper); max-width: 28ch; }
+
+/* ---------- Balans: de uitspraak groot, de uitleg in twee kolommen ---------- */
+.balance-statement { max-width: 24ch; font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-s); line-height: 1.1; letter-spacing: var(--tracking-display); color: var(--color-ink); text-wrap: balance; }
+.balance-text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); }
+.balance-text > :first-child { grid-column: 3 / 8; }
+.balance-text > :last-child { grid-column: 8 / 13; }
+.balance-text p { max-width: 52ch; line-height: 1.65; }
+
+/* ---------- Behandelingen: kop links, rijen rechts ---------- */
+.home main .treatments { background: var(--color-paper-2); }
+.treatments-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.treatments-head { grid-column: 1 / 5; position: sticky; top: calc(76px + var(--space-xl)); }
+.treatments-head h2 { margin-bottom: var(--space-lg); }
+.treatments-head p { color: var(--color-muted); max-width: 34ch; }
+.treatment-rows { grid-column: 6 / 13; list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
+.treatment-rows li { max-width: none; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.treatment { display: grid; gap: var(--space-sm); padding-block: var(--space-xl); color: var(--color-ink); transition: color var(--dur-short) var(--ease-out); }
+.treatment h3 { font-size: var(--text-3xl); max-width: none; }
+.treatment p { color: var(--color-muted); max-width: 46ch; }
+.treatment:hover h3 { color: var(--color-accent); }
+.treatment:active { transform: translateY(1px); }
+
+/* ---------- Terug naar jezelf: donker vlak, vijf aspecten op een rij ---------- */
+.home main .aspects { background: var(--color-ink); color: var(--color-paper); }
+.aspects-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.aspects-head h2 { grid-column: 1 / 6; color: var(--color-accent-2); }
+.aspects-head p { grid-column: 7 / 13; max-width: 56ch; line-height: 1.65; color: var(--color-paper); }
+.aspect-list { list-style: none; margin: var(--space-3xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.aspect-list li { max-width: none; padding: var(--space-lg) var(--space-md) 0; border-left: var(--rule-hair) solid var(--color-rule-2); font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.1; color: var(--color-paper-3); }
+.aspect-list li:first-child { border-left: 0; padding-left: 0; }
+
+/* ---------- Linda: portret naast de tekst op olijf ---------- */
+.home main .about { background: var(--color-field); color: var(--color-paper-3); }
+.about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; }
+.about-photo { grid-column: 1 / 6; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.about-text { grid-column: 7 / 12; display: grid; justify-items: start; gap: var(--space-lg); }
+.about-text h2 { color: var(--color-paper-3); }
+.about-text .lead { font-family: var(--font-display); color: var(--color-accent-2); margin-top: calc(var(--space-xs) * -1); }
+.about-text p:not(.lead) { color: var(--color-paper); max-width: 44ch; }
+.about-text .text-link { margin-top: 0; color: var(--color-paper-3); text-decoration-color: var(--color-accent-2); }
+.about-text .text-link:hover { color: var(--color-accent-2); }
+
+/* ---------- Afsluiting ---------- */
+.home main .close { padding-block: var(--section-gap-l); }
+.close-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; row-gap: var(--space-xl); }
+.close h2 { grid-column: 1 / 9; font-size: var(--text-display-s); max-width: 18ch; }
+.close .acts { grid-column: 9 / 13; padding-bottom: var(--space-xs); }
+.close .act { background: var(--color-ink); color: var(--color-paper-3); }
+.close .act:hover { background: var(--color-ink-2); }
+
+/* ---------- Smal ---------- */
+@media (max-width: 60rem) {
+  .ledge h1, .ledge-side, .treatments-head, .treatment-rows, .aspects-head h2, .aspects-head p, .about-photo, .about-text, .close h2, .close .acts,
+  .balance-text > :first-child, .balance-text > :last-child { grid-column: 1 / -1; }
+  .ledge-inner, .balance-text, .aspects-head, .about-grid, .close-grid, .treatments-grid { row-gap: var(--space-xl); }
+  .treatments-head { position: static; }
+  .aspect-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .aspect-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .aspect-list li { border-left: 0; padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+  .about-photo { max-width: 28rem; }
+  .home main .ledge { display: block; min-height: 0; }
+  .ledge-media { position: relative; inset: auto; height: 62svh; }
+  .ledge-media::after { inset: 0 0 -1px; background: linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 70%, transparent), transparent 22%), linear-gradient(to top, var(--color-ink) 2%, transparent 40%); }
+  .ledge-inner { padding-block: 0 var(--space-2xl); margin-top: calc(var(--space-2xl) * -1); }
+  .ledge h1 { max-width: none; }
+}
+@media (max-width: 40rem) {
+  .aspect-list { grid-template-columns: minmax(0, 1fr); }
+  .aspect-list li { font-size: var(--text-xl); padding-block: var(--space-sm); }
+}

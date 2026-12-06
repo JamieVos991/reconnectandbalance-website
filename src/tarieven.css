@@ -1,0 +1,69 @@
+/* Hallmark · shape: Price List (swapped from three equal cards: a practice's tarieven read like a menu, name left and price right) · genre: editorial · theme: brand · redesign: full · hero: Banner, left-aligned with an index · nav: kept · footer: kept · signature: the compleet behandeltraject at €450 on espresso, with the €55 saving under it
+ * paper: oklch(94.9% 0.016 79) · accent: oklch(48.5% 0.084 83) · display: Gambetta · body: Satoshi · axes: light/roman-serif/warm · posture: Committed · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a price page has no picture to show; the mass comes from the prices set in the display face and the one dark traject */
+/* Hallmark · scope: tarieven only · header, footer and style.css are shared with the other pages and stay as they are */
+/* Hallmark · dismissed 42 · the four-column footer is shared with every page and kept by request */
+
+/* ---------- Kop: titel links, de drie groepen als inhoudsopgave rechts ---------- */
+.rates-hero { text-align: left; padding-bottom: var(--space-2xl); }
+.rates-hero-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; }
+.rates-hero-text { grid-column: 1 / 8; }
+.rates-hero h1 { margin: 0 0 var(--space-md); max-width: none; font-size: var(--text-display); }
+.rates-hero .lead { margin: 0; }
+.rates-index { grid-column: 9 / 13; display: grid; border-top: var(--rule-hair) solid var(--line-light); }
+.rates-index a {
+  display: flex; align-items: center; min-height: 48px; padding-block: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--line-light); color: var(--on-dark-2); font-size: var(--text-md);
+  transition: color var(--dur-short) var(--ease-out);
+}
+.rates-index a:hover { color: var(--gold); }
+.rates-index a:active { transform: translateY(1px); }
+
+/* ---------- Groep: kop blijft staan, de prijzen lopen rechts ---------- */
+.rates-group { scroll-margin-top: var(--header); }
+.rates-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.rates-head { grid-column: 1 / 5; position: sticky; top: calc(var(--header) + var(--space-xl)); }
+.rates-head h2 { font-size: var(--text-section); margin: 0 0 var(--space-sm); }
+.rates-head p { color: var(--muted); max-width: 30ch; }
+.rates-list { grid-column: 6 / 13; border-top: var(--rule-hair) solid var(--line-light); }
+
+/* ---------- Een tarief: naam en duur links, prijs rechts ---------- */
+.rate { padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--line-light); font-variant-numeric: tabular-nums; }
+.rate-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-lg); align-items: start; }
+.rate h3 { grid-column: 1; font-size: var(--text-2xl); max-width: none; }
+.rate .dur { grid-column: 1; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--gold-deep); }
+.rate .amount { grid-column: 2; grid-row: 1 / 3; margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--text-3xl); line-height: 1; color: var(--ink); }
+.rate .desc { margin-top: var(--space-md); max-width: 60ch; color: var(--muted); }
+.rate .foot { font-size: var(--text-sm); }
+
+.incl { list-style: none; margin: var(--space-lg) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+.incl li { display: flex; align-items: center; gap: var(--space-sm); max-width: none; padding: var(--space-xs) 0 var(--space-xs) var(--space-3xs); border-top: var(--rule-hair) solid var(--line); font-size: var(--text-sm); color: var(--ink); }
+.incl li::before { content: ""; flex: none; width: 8px; height: 8px; margin-right: var(--space-3xs); border: 1px solid var(--gold-deep); transform: rotate(45deg); }
+
+.rates { list-style: none; margin: var(--space-lg) 0 0; padding: 0; }
+.rates li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); max-width: none; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--line); }
+.rate:has(> .rates:last-child) { padding-bottom: 0; }
+.rates strong { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); color: var(--ink); white-space: nowrap; }
+
+/* ---------- Het traject: het ene donkere vlak op de pagina ---------- */
+.rate-featured { margin-block: var(--space-lg); padding: var(--space-xl); border-bottom: 0; background: var(--espresso); color: var(--cream); }
+.rate-featured h3 { color: var(--on-dark); }
+.rate-featured .dur { color: var(--gold); }
+.rate-featured .amount { font-size: var(--text-display-s); color: var(--gold); }
+.rate-featured .desc { color: var(--on-dark-2); }
+.rate-featured .foot { color: var(--gold); }
+.rate-featured .incl li { border-color: var(--line-light); color: var(--on-dark-2); }
+.rate-featured .incl li::before { border-color: var(--gold); }
+
+.rates-list .actions { margin-top: var(--space-xl); }
+
+/* ---------- Smal ---------- */
+@media (max-width: 60rem) {
+  .rates-hero-text, .rates-index, .rates-head, .rates-list { grid-column: 1 / -1; }
+  .rates-hero-inner, .rates-grid { row-gap: var(--space-xl); }
+  .rates-head { position: static; }
+}
+@media (max-width: 40rem) {
+  .incl { grid-template-columns: minmax(0, 1fr); }
+  .rate-featured { padding: var(--space-lg); margin-inline: calc(var(--space-md) * -1); }
+}
