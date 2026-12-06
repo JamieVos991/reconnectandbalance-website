@@ -61,6 +61,11 @@ async function controleerMens(token, ip, env) {
 }
 
 async function contact(invoer, request, env) {
+	// formulier staat uit (MAIL_AAN in wrangler.toml): niets versturen
+	if (env.MAIL_AAN !== "ja") {
+		throw new Afwijzing(503, `Het formulier staat even uit. Mail ons gerust op ${env.ONTVANGER}`);
+	}
+
 	// verborgen veld ingevuld: een bot. Doe alsof het gelukt is.
 	if (String(invoer.get("_gotcha") ?? "").trim() !== "") return;
 

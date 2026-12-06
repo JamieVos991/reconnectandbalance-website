@@ -7,6 +7,7 @@ compatibility_date = "2026-10-01"
 [vars]
 AFZENDER = "website@reconnectandbalance.com" # eigen domein, geverifieerd in Resend
 ONTVANGER = "info@reconnectandbalance.com" # hier komen de berichten binnen
+MAIL_AAN = "nee" # "ja" om het formulier weer te laten versturen, daarna opnieuw deployen
 
 # limiet tegen spam
 [[ratelimits]]
